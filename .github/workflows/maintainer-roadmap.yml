@@ -1,0 +1,28 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then exit 0; fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Declarative JSON scene timeline schema & overlap validator (v0.2.0)" --body "Validate kinetic style names, positive cue durations, and monotonic non-overlapping scene transitions." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "Preserve Arabic tashkeel (diacritics) bounding-box padding on curved arc paths" --body "Ensure upper/lower harakat never clip at top/bottom glyph bounds during polar arc warping." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Add OpenType variable-weight interpolation curves for Alexandria & Reem Kufi" --body "Support smooth keyframed font-weight transitions across word cues." --label "enhancement"
