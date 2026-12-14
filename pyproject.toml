@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-kinetic-captions"
+version = "0.1.0"
+description = 'Programmatic Arabic kinetic typography renderer for 9:16 talking-head video featuring zero-dependency Arabic letter shaping, curved head-arc text, behind-subject calligraphy, neon, and liquid glass.'
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tarik", email = "209460571+tarikra1@users.noreply.github.com"}
+]
+keywords = ["open-source", "python", "cli", "ai-agents", "multilingual", "media-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = ["numpy>=1.24", "pillow>=10.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+video = ["opencv-python-headless>=4.8", "soundfile>=0.12"]
+
+[project.scripts]
+arabic-kinetic = "arabic_kinetic_captions.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tarikra1/arabic-kinetic-captions"
+Repository = "https://github.com/tarikra1/arabic-kinetic-captions"
+Issues = "https://github.com/tarikra1/arabic-kinetic-captions/issues"
+Changelog = "https://github.com/tarikra1/arabic-kinetic-captions/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
