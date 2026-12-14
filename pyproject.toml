@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arabic-kinetic-captions"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Programmatic Arabic kinetic typography renderer for 9:16 talking-head video featuring zero-dependency Arabic letter shaping, curved head-arc text, behind-subject calligraphy, neon, and liquid glass.'
 readme = "README.md"
 license = {text = "MIT"}
